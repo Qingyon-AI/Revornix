@@ -22,6 +22,21 @@ Revornix 已内置 MCP 客户端，你可以通过设置中的 MCP 管理配置�
 
 ![](https://qingyon-revornix-public.oss-cn-beijing.aliyuncs.com/images/20260522174034603.png)
 
+### 示例：Floo（HTTP）
+
+[Floo](https://getfloo.com/docs/guides/mcp) 让你的 agent 构建并运行生产级 Web 应用：托管、Postgres、认证、定时任务与存储，全部通过 MCP 管理。接入时，在设置中的 MCP 管理里新建一个服务端，填写以下内容：
+
+- **MCP名称**：`floo`
+- **MCP类型**：`Http (http)`
+- **MCP服务地址**：`https://api.getfloo.com/mcp`
+- **MCP服务请求头**：一个 JSON 对象，用 Bearer token 携带你的 Floo API key：
+
+```json
+{"Authorization": "Bearer <your-floo-api-key>"}
+```
+
+将 `<your-floo-api-key>` 替换为你自己的 Floo API key。启用该服务端后，Revornix AI 即可在对话和任务流程中调用 Floo 的工具，例如部署应用或创建数据库。如何获取 key 以及工具覆盖范围，见 [Floo MCP 指南](https://getfloo.com/docs/guides/mcp)。
+
 ## Revornix 的 MCP 双向能力
 
 Revornix 目前支持 MCP 客户端 + 服务端双向能力。

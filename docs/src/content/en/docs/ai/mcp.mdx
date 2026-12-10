@@ -22,6 +22,21 @@ Once MCP servers are configured, Revornix AI can use those tools during conversa
 
 ![](https://qingyon-revornix-public.oss-cn-beijing.aliyuncs.com/images/20260522174034603.png)
 
+### Example: Floo (HTTP)
+
+[Floo](https://getfloo.com/docs/guides/mcp) lets your agent build and run production web apps: hosting, Postgres, auth, scheduled jobs and storage, managed through MCP. To connect it, create a server in MCP Management in Settings with these values:
+
+- **MCP Name**: `floo`
+- **MCP Type**: `Http (http)`
+- **MCP Service Url**: `https://api.getfloo.com/mcp`
+- **MCP Service Request Headers**: a JSON object carrying your Floo API key as a Bearer token:
+
+```json
+{"Authorization": "Bearer <your-floo-api-key>"}
+```
+
+Replace `<your-floo-api-key>` with your own Floo API key. Once the server is enabled, Revornix AI can call Floo's tools during conversations and task flows, for example to deploy an app or provision a database. See the [Floo MCP guide](https://getfloo.com/docs/guides/mcp) for how to get a key and what the tools cover.
+
 ## Revornix MCP in Both Directions
 
 Revornix currently supports MCP client + server capabilities in both directions.
